@@ -6,14 +6,23 @@ interface Props {
   pokemon: Pokemon;
   isSelected?: boolean;
   onClick?: () => void;
+  isFavorite?: boolean;
+  onToggleFavorite?: (id: number) => void;
 }
 
 export default function PokemonCard({
   pokemon,
   isSelected = false,
   onClick,
+  isFavorite = false,
+  onToggleFavorite,
 }: Props) {
   const spriteUrl = pokemon.sprites.front_default ?? pokemon.sprites.other['official-artwork'].front_default;
+
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onToggleFavorite?.(pokemon.id);
+  };
 
   return (
     <div
@@ -26,7 +35,16 @@ export default function PokemonCard({
     >
       <div className="mb-1 flex items-start justify-between">
         <span className="text-[10px] text-slate-600 font-mono">#{String(pokemon.id).padStart(3, '0')}</span>
-        <span className="text-[10px] uppercase tracking-wider text-slate-500">Starter</span>
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={handleFavoriteClick}
+            className="text-lg transition-transform hover:scale-110 active:scale-95"
+            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+          >
+            {isFavorite ? '❤️' : '🤍'}
+          </button>
+          <span className="text-[10px] uppercase tracking-wider text-slate-500">Starter</span>
+        </div>
       </div>
 
       <div className="flex justify-center items-center h-24 mb-2">

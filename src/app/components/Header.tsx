@@ -5,9 +5,22 @@ interface HeaderProps {
   onSearch: (value: string) => void;
   loadedCount: number;
   totalCount: number;
+  showFavoritesOnly: boolean;
+  onToggleFavoritesFilter: () => void;
+  favoriteCount: number;
+  onSelectRandom: () => void;
 }
 
-export default function Header({ search, onSearch, loadedCount, totalCount }: HeaderProps) {
+export default function Header({
+  search,
+  onSearch,
+  loadedCount,
+  totalCount,
+  showFavoritesOnly,
+  onToggleFavoritesFilter,
+  favoriteCount,
+  onSelectRandom,
+}: HeaderProps) {
   return (
     <header className="flex items-center gap-3 border-b border-[#1e2038] bg-[#0a0b15] px-4 py-3">
       <div className="flex min-w-0 items-center gap-2">
@@ -33,6 +46,27 @@ export default function Header({ search, onSearch, loadedCount, totalCount }: He
           />
         </div>
       </div>
+
+      <button
+        onClick={onSelectRandom}
+        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors bg-[#1a1b2e] border border-[#2a2d4a] text-slate-400 hover:border-[#353760] hover:text-slate-300"
+        title="Select a random Pokémon"
+      >
+        <span>🎲</span>
+        <span>Aleatório</span>
+      </button>
+
+      <button
+        onClick={onToggleFavoritesFilter}
+        className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
+          showFavoritesOnly
+            ? 'bg-red-500/20 border border-red-500/50 text-red-300 hover:bg-red-500/30'
+            : 'bg-[#1a1b2e] border border-[#2a2d4a] text-slate-400 hover:border-[#353760] hover:text-slate-300'
+        }`}
+      >
+        <span>{showFavoritesOnly ? '❤️' : '🤍'}</span>
+        <span>{favoriteCount}</span>
+      </button>
 
       <div className="shrink-0 text-right">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Loaded</p>
